@@ -1,3 +1,4 @@
+﻿/** Voice API client helpers (base URL, health checks, streaming/types used by UI). */
 const BACKEND_URL = (
   process.env.NEXT_PUBLIC_BACKEND_URL ||
   "https://backend-three-neon-55.vercel.app"
@@ -193,3 +194,4 @@ export async function ttsFallbackInfo() {
     return { has_key: false, voice_id: "", model_id: "" };
   }
 }
+

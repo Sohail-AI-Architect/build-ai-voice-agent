@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   /* Deep navy surfaces */
@@ -30,132 +30,87 @@
 }
 
 @keyframes orb-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.07);
-    opacity: 0.85;
-  }
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.07); opacity: 0.85; }
 }
-
 @keyframes ring-pulse {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.5;
-  }
-  70% {
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.22);
-    opacity: 0;
-  }
+  0% { transform: scale(0.92); opacity: 0.5; }
+  70% { opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
 }
-
-@keyframes wave {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@keyframes wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
 
 :root {
   color-scheme: dark;
   --background: #05080f;
   --foreground: #e2e8f0;
+  --panel: #0d1422;
+  --panel-soft: #131b2c;
+  --muted: #94a3b8;
+  --border: rgba(255,255,255,0.08);
 }
 
-html {
-  scroll-behavior: smooth;
+/* Light theme remaps core surfaces so existing UI remains readable. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f8fc;
+  --foreground: #162033;
+  --panel: #ffffff;
+  --panel-soft: #eef2f8;
+  --muted: #5b6b82;
+  --border: rgba(15,23,42,0.1);
+  --color-ink-950: #f6f8fc;
+  --color-ink-900: #eef2f8;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #e9eef7;
+  --color-ink-600: #dbe4f2;
 }
 
+html { scroll-behavior: smooth; }
 body {
   min-height: 100%;
   background-color: var(--background);
   color: var(--foreground);
   background-image:
-    radial-gradient(
-      ellipse 80% 55% at 50% -10%,
-      rgba(124, 108, 255, 0.16),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 60% 45% at 90% 10%,
-      rgba(34, 211, 238, 0.08),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 0% 30%,
-      rgba(99, 80, 245, 0.08),
-      transparent 70%
-    );
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 108, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(34, 211, 238, 0.08), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 30%, rgba(99, 80, 245, 0.08), transparent 70%);
   background-attachment: fixed;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 108, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(34, 211, 238, 0.06), transparent 70%);
 }
 
-::selection {
-  background-color: rgba(124, 108, 255, 0.35);
-  color: #ffffff;
-}
+/* Light-mode readability overrides for existing dark-first utility classes. */
+html[data-theme="light"] .text-white { color: #162033 !important; }
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-300 { color: #5b6b82 !important; }
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/\[0\.07\],
+html[data-theme="light"] .border-white\/\[0\.08\] { border-color: rgba(15,23,42,0.10) !important; }
+html[data-theme="light"] .bg-white\/\[0\.04\],
+html[data-theme="light"] .bg-white\/\[0\.05\],
+html[data-theme="light"] .bg-white\/\[0\.08\] { background-color: rgba(15,23,42,0.04) !important; }
+html[data-theme="light"] .bg-ink-950\/85 { background-color: rgba(246,248,252,0.9) !important; }
 
-/* Slim, theme-matched scrollbars for the conversation workspace. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-}
+::selection { background-color: rgba(124, 108, 255, 0.35); color: #ffffff; }
 
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.28);
-  border-radius: 9999px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(148, 163, 184, 0.45);
-}
+* { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background-color: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background-color: rgba(148, 163, 184, 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .animate-orb-breathe,
-  .animate-ring-pulse,
-  .animate-wave,
-  .animate-fade-up,
-  .animate-spin-slow {
-    animation: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .animate-orb-breathe, .animate-ring-pulse, .animate-wave, .animate-fade-up, .animate-spin-slow { animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
 }

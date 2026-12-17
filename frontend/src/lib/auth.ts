@@ -1,4 +1,5 @@
-﻿export type AuthUser = { id: string; name: string; email: string };
+﻿/** Auth API client helpers for signup/signin/signout/session checks. */
+export type AuthUser = { id: string; name: string; email: string };
 
 const API = (process.env.NEXT_PUBLIC_BACKEND_URL || "https://backend-three-neon-55.vercel.app").trim().replace(/\/+$/, "");
 
@@ -37,3 +38,4 @@ export async function me() {
 export async function signout() {
   return request<{ ok: boolean }>("/api/auth/signout", { method: "POST" });
 }
+

@@ -1,6 +1,7 @@
 ﻿import { ArrowUpRight, AudioLines, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VOICE_API_URL } from "@/lib/voice";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { label: "Console", href: "#console" },
@@ -119,6 +120,7 @@ export function Header({
             label={connectivity ? "Backend Online" : "Backend Offline"}
             dotClassName={connectivity ? "bg-emerald-400" : "bg-red-400"}
           />
+          <ThemeToggle />
           {userName ? (
             <button
               type="button"
@@ -162,3 +164,4 @@ export function Header({
     </header>
   );
 }
+
