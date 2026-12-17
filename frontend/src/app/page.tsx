@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AlertTriangle, AudioLines, Bell, X } from "lucide-react";
 import {
   ApiError,
@@ -8,6 +9,7 @@ import {
   health,
   ttsFallbackInfo,
 } from "@/lib/voice";
+import { me, signout, type AuthUser } from "@/lib/auth";
 
 import { Header } from "@/components/layout/Header";
 import { VoiceOrb, type VoiceState } from "@/components/voice/VoiceOrb";
@@ -127,6 +129,9 @@ function blobToBase64(blob: Blob): Promise<string> {
 const BACKEND_HOST = VOICE_API_URL.replace(/^https?:\/\//, "");
 
 export default function Home() {
+  const router = useRouter();
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [callActive, setCallActive] = useState(false);
   const [status, setStatus] = useState<CallStatus>("idle");
   const [voiceState, setVoiceState] = useState<VoiceState>("idle");
@@ -149,6 +154,35 @@ export default function Home() {
 
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    me()
+      .then((res) => {
+        if (!mounted) return;
+        setAuthUser(res.user);
+      })
+      .catch(() => {
+        if (!mounted) return;
+        router.replace("/login");
+      })
+      .finally(() => {
+        if (mounted) setAuthLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [router]);
+
+  const handleSignOut = useCallback(async () => {
+    try {
+      await signout();
+    } finally {
+      setAuthUser(null);
+      router.replace("/login");
+      router.refresh();
+    }
+  }, [router]);
 
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -806,9 +840,27 @@ export default function Home() {
   const turns = history.filter((entry) => entry.role === "agent").length;
   const instruction = INSTRUCTION[status];
 
+  if (authLoading) {
+    return (
+      <main className="min-h-screen bg-[#05080f] text-slate-100 flex items-center justify-center">
+        <p className="text-sm text-slate-400">Checking your session...</p>
+      </main>
+    );
+  }
+
+  if (!authUser) {
+    return null;
+  }
+
   return (
-    <div className="flex min-h-full flex-col">
-      <Header demoReady={ttsReady === true} connectivity={backendOnline} />
+    <div className="relative min-h-screen overflow-x-hidden bg-ink-950 text-slate-100">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute top-0 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-brand-600/10 blur-[140px]" />
+        <div className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-violet-600/10 blur-[120px]" />
+      </div>
+
+      <Header demoReady={ttsReady === true} connectivity={backendOnline} userName={authUser.name} onSignOut={handleSignOut} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-10 sm:px-6 sm:pt-8 lg:px-8">
         {(error || warning) && (

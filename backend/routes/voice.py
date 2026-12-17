@@ -150,24 +150,18 @@ def _parse_history(history: list[dict[str, str]] | None) -> list[dict[str, str]]
 
 @router.get("/health")
 async def health():
-    """Health check endpoint with configuration diagnostics.
-
-    Keys are returned as masked fingerprints, never in full.
-    """
+    """Safe health check endpoint (no secrets, key fingerprints, or internal paths)."""
     report = diagnose()
     problems = list(report["problems"])
     return {
         "status": "ok" if not problems else "degraded",
         "service": "voice-agent-api",
-        "env_file": report["env_file"],
-        "groq_configured": report["groq_configured"],
-        "groq_key": report["groq_key"],
-        "groq_model": report["groq_model"],
-        "elevenlabs_configured": report["elevenlabs_configured"],
-        "elevenlabs_key": report["elevenlabs_key"],
-        "elevenlabs_voice_id": report["elevenlabs_voice_id"],
-        "elevenlabs_model": report["elevenlabs_model"],
-        "warnings": [*problems, *report["warnings"]],
+        "version": "1.0.0",
+        "capabilities": {
+            "groq_configured": bool(report.get("groq_configured")),
+            "elevenlabs_configured": bool(report.get("elevenlabs_configured")),
+            "voice_stream": True,
+        },
     }
 
 

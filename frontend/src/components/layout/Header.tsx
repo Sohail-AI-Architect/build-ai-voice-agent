@@ -1,4 +1,4 @@
-import { ArrowUpRight, AudioLines } from "lucide-react";
+﻿import { ArrowUpRight, AudioLines, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VOICE_API_URL } from "@/lib/voice";
 
@@ -43,10 +43,14 @@ export function Header({
   demoReady,
   connectivity,
   className,
+  userName,
+  onSignOut,
 }: {
   demoReady: boolean;
   connectivity: boolean;
   className?: string;
+  userName?: string | null;
+  onSignOut?: () => void;
 }) {
   return (
     <header
@@ -66,10 +70,10 @@ export function Header({
           </span>
           <span className="flex flex-col leading-tight whitespace-nowrap">
             <span className="text-sm font-semibold tracking-tight text-white sm:text-base">
-              AI Voice Studio
+              VoxAI Voice Studio
             </span>
             <span className="hidden text-[11px] font-medium tracking-wide text-slate-400 sm:block">
-              Conversational AI voice agent
+              Real-time conversational AI agent
             </span>
           </span>
         </a>
@@ -99,6 +103,11 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-2">
+          {userName ? (
+            <span className="hidden sm:inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-slate-300">
+              {userName}
+            </span>
+          ) : null}
           <StatusChip
             className="hidden lg:inline-flex"
             tone={demoReady ? "positive" : "neutral"}
@@ -110,10 +119,19 @@ export function Header({
             label={connectivity ? "Backend Online" : "Backend Offline"}
             dotClassName={connectivity ? "bg-emerald-400" : "bg-red-400"}
           />
+          {userName ? (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign out
+            </button>
+          ) : null}
         </div>
       </div>
 
-      {/* Mobile navigation keeps every destination reachable without a menu. */}
       <nav
         aria-label="Mobile"
         className="mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6 md:hidden"

@@ -95,8 +95,10 @@ app.add_middleware(
 
 # Import routes after app creation to avoid circular imports.
 from routes.voice import router as voice_router  # noqa: E402
+from routes.auth import router as auth_router  # noqa: E402
 
 app.include_router(voice_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

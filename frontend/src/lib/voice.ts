@@ -1,7 +1,7 @@
 const BACKEND_URL = (
   process.env.NEXT_PUBLIC_BACKEND_URL ||
   "https://backend-three-neon-55.vercel.app"
-).replace(/\/+$/, "");
+).trim().replace(/\/+$/, "");
 
 export const VOICE_API_URL = BACKEND_URL;
 

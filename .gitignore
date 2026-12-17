@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -14,6 +14,9 @@ env/
 .env
 .env.local
 .env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
 
 # IDE
 .vscode/
@@ -31,11 +34,20 @@ build/
 # Frontend
 frontend/.next/
 frontend/node_modules/
-frontend/.env
-frontend/.env.local
 frontend/out/
 frontend/build/
+frontend/.vercel
+
+# Backend
+backend/.vercel
+backend/data/users.json
+
+# Logs
+*.log
 
 # OS
 .DS_Store
 Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
