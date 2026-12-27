@@ -1,4 +1,4 @@
-﻿# VoxAI — Real-Time AI Voice Agent
+# VoxAI — Real-Time AI Voice Agent
 
 [![CI](https://github.com/Sohail-AI-Architect/build-ai-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/build-ai-voice-agent/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://frontend-two-flame-37.vercel.app)
@@ -9,6 +9,12 @@
 VoxAI is a real-time conversational voice agent: **speech in → AI response → spoken reply out**. It combines a Next.js frontend with a FastAPI backend (Groq + ElevenLabs integrations).
 
 **Live demo:** https://frontend-two-flame-37.vercel.app
+
+## Try the demo
+
+Start with a short sample phrase and follow the transcription, response and speech stages. Use test audio you have permission to send to the configured providers.
+
+[Open the demo](https://frontend-two-flame-37.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/build-ai-voice-agent/actions)
 
 ## What It Solves
 
@@ -49,6 +55,30 @@ flowchart LR
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
 - **Backend:** FastAPI (Python), Groq, ElevenLabs
 - **CI:** GitHub Actions (frontend lint/typecheck/build + backend smoke checks)
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [backend/.env.example](backend/.env.example) | `GROQ_API_KEY` | |
+| [backend/.env.example](backend/.env.example) | `GROQ_BASE_URL` | |
+| [backend/.env.example](backend/.env.example) | `GROQ_MODEL_NAME` | |
+| [backend/.env.example](backend/.env.example) | `ELEVENLABS_API_KEY` | |
+| [backend/.env.example](backend/.env.example) | `ELEVENLABS_VOICE_ID` | |
+| [backend/.env.example](backend/.env.example) | `ELEVENLABS_MODEL_ID` | |
+| [backend/.env.example](backend/.env.example) | `ELEVENLABS_OUTPUT_FORMAT` | |
+| [backend/.env.example](backend/.env.example) | `HOST` | |
+| [backend/.env.example](backend/.env.example) | `PORT` | |
+| [backend/.env.example](backend/.env.example) | `RELOAD` | |
+| [backend/.env.example](backend/.env.example) | `CORS_ALLOW_ALL_ORIGINS` | |
+| [backend/.env.example](backend/.env.example) | `FRONTEND_ORIGINS` | |
+| [backend/.env.example](backend/.env.example) | `VERCEL_FRONTEND_ORIGIN` | |
+| [frontend/.env.example](frontend/.env.example) | `NEXT_PUBLIC_BACKEND_URL` | |
+
+</details>
 
 ## Quick Start
 
